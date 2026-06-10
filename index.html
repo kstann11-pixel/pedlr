@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pedlr — Rent any bike</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1a1a18; }
+    a { text-decoration: none; }
+    nav { background: #fff; border-bottom: 1px solid #EFEDE7; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .logo { font-family: Georgia, serif; font-size: 24px; font-weight: 700; color: #1a1a18; }
+    .logo span { color: #1D9E75; }
+    .nav-links { display: flex; gap: 16px; align-items: center; }
+    .nav-links a { font-size: 14px; color: #5F5E5A; }
+    .btn-primary { background: #1D9E75; color: #fff !important; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+    .btn-primary-lg { background: #1D9E75; color: #fff !important; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 16px; display: inline-block; }
+    .btn-outline-lg { background: #fff; color: #1D9E75 !important; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 16px; border: 2px solid #1D9E75; display: inline-block; }
+    .hero { background: linear-gradient(135deg, #E1F5EE 0%, #fff 60%); padding: 80px 24px; text-align: center; }
+    .hero h1 { font-size: 48px; font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+    .hero p { font-size: 18px; color: #5F5E5A; margin-bottom: 36px; line-height: 1.6; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .section { padding: 64px 24px; max-width: 960px; margin: 0 auto; }
+    .section h2 { font-size: 28px; font-weight: 700; text-align: center; margin-bottom: 36px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .category-card { border-radius: 16px; padding: 28px 24px; text-align: center; transition: transform 0.2s; cursor: pointer; }
+    .category-card:hover { transform: translateY(-4px); }
+    .category-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .category-card p { font-size: 14px; margin-bottom: 12px; color: #5F5E5A; }
+    .category-card .price { font-size: 14px; font-weight: 600; }
+    .why-section { background: #F8F7F4; padding: 64px 24px; }
+    .why-section h2 { font-size: 28px; font-weight: 700; text-align: center; margin-bottom: 36px; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+    .why-card { text-align: center; padding: 24px; }
+    .why-icon { width: 52px; height: 52px; border-radius: 50%; background: #E1F5EE; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 22px; }
+    .why-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .why-card p { font-size: 14px; color: #5F5E5A; line-height: 1.5; }
+    .owner-cta { background: #1D9E75; padding: 64px 24px; text-align: center; }
+    .owner-cta h2 { font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .owner-cta p { font-size: 18px; color: rgba(255,255,255,0.85); margin-bottom: 28px; }
+    .btn-white { background: #fff; color: #1D9E75 !important; padding: 14px 28px; border-radius: 10px; font-weight: 700; font-size: 16px; display: inline-block; }
+    .bikes-section { padding: 64px 24px; max-width: 960px; margin: 0 auto; }
+    .bikes-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .bikes-section p { font-size: 15px; color: #5F5E5A; margin-bottom: 28px; }
+    .bike-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .bike-card { border: 1px solid #EFEDE7; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.06); transition: box-shadow 0.2s; cursor: pointer; }
+    .bike-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+    .bike-img { height: 160px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .bike-badge { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 5px; }
+    .bike-info { padding: 12px 14px; }
+    .bike-info h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .bike-meta { display: flex; justify-content: space-between; align-items: center; }
+    .bike-price { font-size: 15px; font-weight: 600; color: #1D9E75; }
+    .bike-location { font-size: 12px; color: #5F5E5A; }
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .filter-btn { padding: 8px 16px; border-radius: 20px; border: 1.5px solid #E5E3DC; background: #fff; color: #5F5E5A; font-size: 13px; cursor: pointer; font-weight: 400; }
+    .filter-btn.active { background: #1D9E75; color: #fff; border-color: #1D9E75; font-weight: 600; }
+    footer { padding: 32px 24px; border-top: 1px solid #EFEDE7; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    footer p { font-size: 13px; color: #B4B2A9; }
+    footer .footer-links { display: flex; gap: 20px; }
+    footer .footer-links a { font-size: 13px; color: #888780; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 20px; padding: 40px 36px; width: 100%; max-width: 420px; }
+    .modal-box h2 { font-size: 22px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { font-size: 13px; font-weight: 600; color: #444441; display: block; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1.5px solid #E5E3DC; font-size: 14px; outline: none; font-family: inherit; }
+    .form-group textarea { resize: none; height: 80px; }
+    .btn-full { width: 100%; padding: 13px; border-radius: 10px; background: #1D9E75; color: #fff; border: none; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+    .btn-full:hover { background: #0F6E56; }
+    .success-box { text-align: center; padding: 20px 0; }
+    .success-icon { width: 72px; height: 72px; border-radius: 50%; background: #E1F5EE; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 36px; }
+    .waitlist-banner { background: #E1F5EE; padding: 16px 24px; text-align: center; font-size: 14px; color: #0F6E56; font-weight: 500; }
+    .waitlist-banner a { color: #0F6E56; font-weight: 700; text-decoration: underline; cursor: pointer; }
+    @media(max-width:600px) { .hero h1 { font-size: 32px; } .owner-cta h2 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" onclick="showPage('home')" class="logo">p<span>e</span>dlr</a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('bikes')">Browse</a>
+    <a href="#" onclick="openModal('loginModal')">Log in</a>
+    <a href="#" onclick="openModal('signupModal')" class="btn-primary">Sign up</a>
+  </div>
+</nav>
+
+<!-- WAITLIST BANNER -->
+<div class="waitlist-banner">
+  🚀 Pedlr is launching soon in Denver — <a onclick="openModal('waitlistModal')">join the waitlist</a> for early access.
+</div>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <section class="hero">
+    <h1>Rent any bike.<br/>List your bike.</h1>
+    <p>The peer-to-peer marketplace for city bikes, mountain bikes, and e-bikes. Find the perfect ride near you, or earn money from the bike sitting in your garage.</p>
+    <div class="hero-btns">
+      <a href="#" onclick="showPage('bikes')" class="btn-primary-lg">Find a bike</a>
+      <a href="#" onclick="showPage('list')" class="btn-outline-lg">List your bike</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Browse by type</h2>
+    <div class="grid-3">
+      <a href="#" onclick="filterBikes('E-bike')" class="category-card" style="background:#E1F5EE;">
+        <h3>E-bikes</h3>
+        <p>Electric assist. Go further, faster.</p>
+        <span class="price" style="color:#0F6E56;">From $35/day</span>
+      </a>
+      <a href="#" onclick="filterBikes('Mountain')" class="category-card" style="background:#FAEEDA;">
+        <h3>Mountain bikes</h3>
+        <p>Trail ready. Hit the singletrack.</p>
+        <span class="price" style="color:#854F0B;">From $40/day</span>
+      </a>
+      <a href="#" onclick="filterBikes('City')" class="category-card" style="background:#E6F1FB;">
+        <h3>City bikes</h3>
+        <p>Explore the city on two wheels.</p>
+        <span class="price" style="color:#185FA5;">From $20/day</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <h2>Why Pedlr</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🛡️</div>
+        <h3>Damage coverage</h3>
+        <p>Every rental includes protection for both owner and renter.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⭐</div>
+        <h3>Verified owners</h3>
+        <p>All listings are reviewed. Owners are ID-verified.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h3>Owners keep 85%</h3>
+        <p>We take just 15%. You keep the rest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="owner-cta">
+    <h2>Your bike is earning $0 right now</h2>
+    <p>List it on Pedlr and earn up to $600/month.</p>
+    <a href="#" onclick="showPage('list')" class="btn-white">Start earning today</a>
+  </section>
+</div>
+
+<!-- BIKES PAGE -->
+<div id="bikes" class="page">
+  <section class="bikes-section">
+    <h2>Browse bikes</h2>
+    <p>Find the perfect bike near you.</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterBikes('All', this)">All</button>
+      <button class="filter-btn" onclick="filterBikes('City', this)">City</button>
+      <button class="filter-btn" onclick="filterBikes('Mountain', this)">Mountain</button>
+      <button class="filter-btn" onclick="filterBikes('E-bike', this)">E-bike</button>
+    </div>
+    <div class="bike-grid" id="bikeGrid"></div>
+  </section>
+</div>
+
+<!-- LIST PAGE -->
+<div id="list" class="page">
+  <section style="max-width:560px;margin:40px auto;padding:0 24px;">
+    <div style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+      <div style="padding:24px 28px;border-bottom:1px solid #EFEDE7;">
+        <h2 style="font-size:20px;font-weight:700;margin-bottom:4px;">List your bike</h2>
+        <p style="font-size:13px;color:#888780;">Start earning from the bike in your garage.</p>
+      </div>
+      <div style="padding:28px;" id="listForm">
+        <div class="form-group">
+          <label>Bike type</label>
+          <select id="bikeType">
+            <option>E-bike</option>
+            <option>Mountain</option>
+            <option>City</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Bike name / model</label>
+          <input type="text" id="bikeName" placeholder="e.g. Trek Allant+ 7"/>
+        </div>
+        <div class="form-group">
+          <label>Your location</label>
+          <input type="text" id="bikeLocation" placeholder="e.g. Capitol Hill, Denver"/>
+        </div>
+        <div class="form-group">
+          <label>Daily rate (USD)</label>
+          <input type="number" id="bikePrice" placeholder="50" min="0"/>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="bikeDesc" placeholder="What makes your bike great?"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Your email</label>
+          <input type="email" id="ownerEmail" placeholder="you@example.com"/>
+        </div>
+        <button class="btn-full" onclick="submitListing()">Submit listing →</button>
+        <p style="font-size:11px;color:#B4B2A9;text-align:center;margin-top:10px;">You keep 85% of every booking. We take 15%.</p>
+      </div>
+      <div style="padding:28px;display:none;" id="listSuccess">
+        <div class="success-box">
+          <div class="success-icon">✓</div>
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">Listing submitted!</h3>
+          <p style="font-size:14px;color:#5F5E5A;margin-bottom:20px;">We'll review your listing and get back to you within 24 hours.</p>
+          <p id="earningsEstimate" style="font-size:15px;font-weight:700;color:#1D9E75;margin-bottom:24px;"></p>
+          <button class="btn-full" onclick="showPage('home')">Back to home</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+  <div class="modal-box">
+    <h2>Welcome back</h2>
+    <div id="loginForm">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••"/>
+      </div>
+      <button class="btn-full" onclick="handleLogin()">Sign in</button>
+      <p style="text-align:center;font-size:14px;color:#888780;margin-top:16px;">No account? <a href="#" onclick="switchModal('loginModal','signupModal')" style="color:#1D9E75;font-weight:600;">Sign up free</a></p>
+    </div>
+    <div id="loginSuccess" style="display:none;">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Signed in!</h3>
+        <p style="font-size:14px;color:#5F5E5A;margin-bottom:20px;">Welcome back to Pedlr.</p>
+        <button class="btn-full" onclick="closeModal('loginModal')">Continue browsing</button>
+      </div>
+    </div>
+    <button onclick="closeModal('loginModal')" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#888780;">✕</button>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div id="signupModal" class="modal">
+  <div class="modal-box" style="position:relative;">
+    <h2>Create your account</h2>
+    <div id="signupForm">
+      <div class="form-group">
+        <label>Full name</label>
+        <input type="text" id="signupName" placeholder="Your name"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPassword" placeholder="••••••••"/>
+      </div>
+      <button class="btn-full" onclick="handleSignup()">Create account</button>
+      <p style="text-align:center;font-size:14px;color:#888780;margin-top:16px;">Already have an account? <a href="#" onclick="switchModal('signupModal','loginModal')" style="color:#1D9E75;font-weight:600;">Sign in</a></p>
+    </div>
+    <div id="signupSuccess" style="display:none;">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Account created!</h3>
+        <p style="font-size:14px;color:#5F5E5A;margin-bottom:20px;">Welcome to Pedlr. Check your email to confirm your account.</p>
+        <button class="btn-full" onclick="closeModal('signupModal')">Start browsing</button>
+      </div>
+    </div>
+    <button onclick="closeModal('signupModal')" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#888780;">✕</button>
+  </div>
+</div>
+
+<!-- WAITLIST MODAL -->
+<div id="waitlistModal" class="modal">
+  <div class="modal-box" style="position:relative;">
+    <h2>Join the waitlist</h2>
+    <div id="waitlistForm">
+      <p style="font-size:14px;color:#5F5E5A;margin-bottom:20px;text-align:center;">Be the first to know when Pedlr launches in your city.</p>
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" id="waitlistName" placeholder="Your name"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="waitlistEmail" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>I am a...</label>
+        <select id="waitlistType">
+          <option>Rider — I want to rent bikes</option>
+          <option>Owner — I want to list my bike</option>
+          <option>Both</option>
+        </select>
+      </div>
+      <button class="btn-full" onclick="handleWaitlist()">Join waitlist →</button>
+    </div>
+    <div id="waitlistSuccess" style="display:none;">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">You're on the list!</h3>
+        <p style="font-size:14px;color:#5F5E5A;margin-bottom:20px;">We'll email you the moment Pedlr launches in your city.</p>
+        <button class="btn-full" onclick="closeModal('waitlistModal')">Done</button>
+      </div>
+    </div>
+    <button onclick="closeModal('waitlistModal')" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#888780;">✕</button>
+  </div>
+</div>
+
+<!-- BIKE DETAIL MODAL -->
+<div id="bikeModal" class="modal">
+  <div class="modal-box" style="position:relative;max-width:500px;">
+    <div id="bikeModalContent"></div>
+    <button onclick="closeModal('bikeModal')" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#888780;">✕</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Pedlr. Peer-to-peer bike rentals.</p>
+  <div class="footer-links">
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <a href="#">Support</a>
+  </div>
+</footer>
+
+<script>
+const BIKES = [
+  { id:1, name:"Trek Allant+ 7", type:"E-bike", price:55, rating:4.9, reviews:23, location:"Capitol Hill", owner:"Sarah K.", ownerInit:"SK", ownerColor:"#1D9E75", frame:"Medium", helmet:true, lock:true, range:"60 mi", desc:"Smooth, powerful commuter e-bike. Perfect for getting around without breaking a sweat. Recently serviced, new tires." },
+  { id:2, name:"Specialized Stumpjumper", type:"Mountain", price:70, rating:4.8, reviews:11, location:"Wash Park", owner:"Jake M.", ownerInit:"JM", ownerColor:"#854F0B", frame:"Large", helmet:true, lock:true, range:null, desc:"Full-suspension trail bike. Handles technical descents with ease. Great for a day at Apex or Green Mountain." },
+  { id:3, name:"Cannondale Quick", type:"City", price:25, rating:4.7, reviews:38, location:"LoDo", owner:"Mia R.", ownerInit:"MR", ownerColor:"#185FA5", frame:"Small", helmet:true, lock:true, range:null, desc:"Light, nimble city bike. Ideal for exploring downtown or a quick coffee run. Lights included." },
+  { id:4, name:"Rad Power RadRunner", type:"E-bike", price:45, rating:5.0, reviews:9, location:"Highlands", owner:"Dev P.", ownerInit:"DP", ownerColor:"#0F6E56", frame:"One size", helmet:true, lock:true, range:"45 mi", desc:"Fun utility e-bike with a rear cargo rack. Great for errands or exploring the Platte River Trail." },
+  { id:5, name:"Santa Cruz Hightower", type:"Mountain", price:80, rating:4.9, reviews:16, location:"Golden", owner:"Alex T.", ownerInit:"AT", ownerColor:"#92400E", frame:"Medium", helmet:true, lock:true, range:null, desc:"Premium carbon trail bike. The one you want when the trail gets serious. Tubeless ready, freshly dialed." },
+  { id:6, name:"Brompton Folding", type:"City", price:28, rating:4.6, reviews:21, location:"Cap Hill", owner:"Nora S.", ownerInit:"NS", ownerColor:"#1E40AF", frame:"Folding", helmet:false, lock:true, range:null, desc:"Iconic folding bike. Hop on the light rail, fold it up, and ride the last mile in style." },
+  { id:7, name:"Giant Trance X", type:"Mountain", price:65, rating:4.7, reviews:8, location:"Morrison", owner:"Chris B.", ownerInit:"CB", ownerColor:"#6B21A8", frame:"Medium", helmet:true, lock:true, range:null, desc:"Aggressive trail geometry with 140mm travel. Eats up the rough stuff on Dakota Ridge." },
+  { id:8, name:"Bosch Cargo eBike", type:"E-bike", price:60, rating:4.9, reviews:6, location:"Sloan Lake", owner:"Tom G.", ownerInit:"TG", ownerColor:"#065F46", frame:"Step-thru", helmet:true, lock:true, range:"50 mi", desc:"Long-tail cargo e-bike. Fits two kids or a week of groceries. Bosch mid-drive motor." },
+  { id:9, name:"Surly Long Haul", type:"City", price:32, rating:4.8, reviews:14, location:"RiNo", owner:"Pam W.", ownerInit:"PW", ownerColor:"#0369A1", frame:"Large", helmet:true, lock:true, range:null, desc:"Classic steel touring bike. Built to go all day. Perfect for exploring far beyond the city center." },
+];
+
+const TYPE_COLORS = {
+  'E-bike':   { bg:'#E1F5EE', fg:'#0F6E56' },
+  'Mountain': { bg:'#FAEEDA', fg:'#854F0B' },
+  'City':     { bg:'#E6F1FB', fg:'#185FA5' },
+};
+
+let currentFilter = 'All';
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  window.scrollTo(0, 0);
+  if (page === 'bikes') renderBikes(currentFilter);
+}
+
+function filterBikes(type, btn) {
+  currentFilter = type;
+  showPage('bikes');
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      if (b.textContent === type || (type === 'All' && b.textContent === 'All')) b.classList.add('active');
+    });
+  }
+  renderBikes(type);
+}
+
+function renderBikes(filter) {
+  const grid = document.getElementById('bikeGrid');
+  const bikes = filter === 'All' ? BIKES : BIKES.filter(b => b.type === filter);
+  grid.innerHTML = bikes.map(b => {
+    const c = TYPE_COLORS[b.type];
+    return `
+      <div class="bike-card" onclick="openBike(${b.id})">
+        <div class="bike-img" style="background:${c.bg};">
+          <svg width="160" height="90" viewBox="0 0 240 140" fill="none">
+            <circle cx="58" cy="98" r="29" stroke="${c.fg}" stroke-width="4"/>
+            <circle cx="182" cy="98" r="29" stroke="${c.fg}" stroke-width="4"/>
+            <circle cx="58" cy="98" r="6" fill="${c.fg}"/>
+            <circle cx="182" cy="98" r="6" fill="${c.fg}"/>
+            <path d="M58 98 L120 98 L150 52 L182 98" stroke="${c.fg}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M120 98 L96 56 L150 52" stroke="${c.fg}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="bike-badge" style="background:${c.bg};color:${c.fg};">${b.type}</span>
+        </div>
+        <div class="bike-info">
+          <h3>${b.name}</h3>
+          <div class="bike-meta">
+            <span class="bike-location">📍 ${b.location} · ${b.owner}</span>
+            <span class="bike-price">$${b.price}/day</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openBike(id) {
+  const b = BIKES.find(x => x.id === id);
+  const c = TYPE_COLORS[b.type];
+  document.getElementById('bikeModalContent').innerHTML = `
+    <div style="height:180px;background:${c.bg};display:flex;align-items:center;justify-content:center;border-radius:12px;margin-bottom:16px;position:relative;">
+      <svg width="200" height="110" viewBox="0 0 240 140" fill="none">
+        <circle cx="58" cy="98" r="29" stroke="${c.fg}" stroke-width="4"/>
+        <circle cx="182" cy="98" r="29" stroke="${c.fg}" stroke-width="4"/>
+        <circle cx="58" cy="98" r="6" fill="${c.fg}"/>
+        <circle cx="182" cy="98" r="6" fill="${c.fg}"/>
+        <path d="M58 98 L120 98 L150 52 L182 98" stroke="${c.fg}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M120 98 L96 56 L150 52" stroke="${c.fg}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span style="position:absolute;bottom:10px;left:10px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:5px;background:${c.bg};color:${c.fg};">${b.type}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+      <div>
+        <h3 style="font-size:20px;font-weight:700;margin-bottom:4px;">${b.name}</h3>
+        <p style="font-size:13px;color:#5F5E5A;">📍 ${b.location}</p>
+      </div>
+      <div style="text-align:right;">
+        <p style="font-size:20px;font-weight:700;color:#1D9E75;">$${b.price}</p>
+        <p style="font-size:11px;color:#B4B2A9;">per day</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#444441;line-height:1.5;margin-bottom:16px;">${b.desc}</p>
+    <div style="display:flex;gap:16px;padding:12px 0;border-top:1px solid #EFEDE7;border-bottom:1px solid #EFEDE7;margin-bottom:16px;">
+      <div style="text-align:center;"><p style="font-size:10px;color:#B4B2A9;margin:0;">Frame</p><p style="font-size:13px;font-weight:600;margin:3px 0 0;">${b.frame}</p></div>
+      <div style="text-align:center;"><p style="font-size:10px;color:#B4B2A9;margin:0;">Helmet</p><p style="font-size:13px;font-weight:600;margin:3px 0 0;">${b.helmet?'Yes':'No'}</p></div>
+      <div style="text-align:center;"><p style="font-size:10px;color:#B4B2A9;margin:0;">Lock</p><p style="font-size:13px;font-weight:600;margin:3px 0 0;">${b.lock?'Yes':'No'}</p></div>
+      ${b.range ? `<div style="text-align:center;"><p style="font-size:10px;color:#B4B2A9;margin:0;">Range</p><p style="font-size:13px;font-weight:600;margin:3px 0 0;">${b.range}</p></div>` : ''}
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <div style="width:36px;height:36px;border-radius:50%;background:${b.ownerColor};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;">${b.ownerInit}</div>
+      <div><p style="font-size:14px;font-weight:600;margin:0;">${b.owner}</p><p style="font-size:12px;color:#B4B2A9;margin:0;">Verified owner</p></div>
+    </div>
+    <div style="background:#E1F5EE;padding:10px 13px;border-radius:10px;margin-bottom:16px;font-size:13px;color:#0F6E56;">🛡️ Protected by Pedlr — damage coverage on every ride</div>
+    <div style="display:flex;gap:10px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <label style="font-size:11px;font-weight:600;color:#888780;display:block;margin-bottom:4px;text-transform:uppercase;">Check-in</label>
+        <input type="date" id="checkin" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid #E5E3DC;font-size:13px;outline:none;" onchange="updateTotal(${b.price})"/>
+      </div>
+      <div style="flex:1;">
+        <label style="font-size:11px;font-weight:600;color:#888780;display:block;margin-bottom:4px;text-transform:uppercase;">Check-out</label>
+        <input type="date" id="checkout" style="width:100%;padding:10px;border-radius:8px;border:1.5px solid #E5E3DC;font-size:13px;outline:none;" onchange="updateTotal(${b.price})"/>
+      </div>
+    </div>
+    <p id="totalDisplay" style="font-size:14px;color:#1D9E75;font-weight:600;margin-bottom:12px;min-height:20px;"></p>
+    <button class="btn-full" onclick="handleBooking('${b.name}')">Reserve now</button>
+  `;
+  openModal('bikeModal');
+}
+
+function updateTotal(price) {
+  const cin = document.getElementById('checkin').value;
+  const cout = document.getElementById('checkout').value;
+  if (cin && cout) {
+    const days = Math.max(1, Math.round((new Date(cout) - new Date(cin)) / 86400000) + 1);
+    const subtotal = price * days;
+    const fee = Math.round(subtotal * 0.15);
+    document.getElementById('totalDisplay').textContent = days + ' day' + (days > 1 ? 's' : '') + ' · $' + subtotal + ' + $' + fee + ' fee = $' + (subtotal + fee) + ' total';
+  }
+}
+
+function handleBooking(name) {
+  const cin = document.getElementById('checkin').value;
+  const cout = document.getElementById('checkout').value;
+  if (!cin || !cout) { alert('Please select your check-in and check-out dates.'); return; }
+  closeModal('bikeModal');
+  openModal('signupModal');
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function switchModal(from, to) {
+  closeModal(from);
+  openModal(to);
+}
+
+function handleLogin() {
+  const email = document.getElementById('loginEmail').value;
+  if (!email) { alert('Please enter your email.'); return; }
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('loginSuccess').style.display = 'block';
+}
+
+function handleSignup() {
+  const name = document.getElementById('signupName').value;
+  const email = document.getElementById('signupEmail').value;
+  if (!name || !email) { alert('Please fill in all fields.'); return; }
+  document.getElementById('signupForm').style.display = 'none';
+  document.getElementById('signupSuccess').style.display = 'block';
+}
+
+function handleWaitlist() {
+  const email = document.getElementById('waitlistEmail').value;
+  if (!email) { alert('Please enter your email.'); return; }
+  document.getElementById('waitlistForm').style.display = 'none';
+  document.getElementById('waitlistSuccess').style.display = 'block';
+}
+
+function submitListing() {
+  const name = document.getElementById('bikeName').value;
+  const email = document.getElementById('ownerEmail').value;
+  const price = parseFloat(document.getElementById('bikePrice').value);
+  if (!name || !email) { alert('Please fill in all fields.'); return; }
+  document.getElementById('listForm').style.display = 'none';
+  if (price > 0) {
+    document.getElementById('earningsEstimate').textContent = 'You could earn up to $' + Math.round(price * 0.85 * 15) + '/month';
+  }
+  document.getElementById('listSuccess').style.display = 'block';
+}
+
+// Close modals when clicking outside
+document.querySelectorAll('.modal').forEach(modal => {
+  modal.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+});
+
+// Initial render
+renderBikes('All');
+</script>
+</body>
+</html>
